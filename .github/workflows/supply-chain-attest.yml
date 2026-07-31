@@ -70,23 +70,23 @@ jobs:
           ls -la sbom-go.cdx.json sbom-action.cdx.json
 
       - name: Attest — build provenance (Go binary)
-        uses: actions/attest@v4
+        uses: actions/attest@v4.2.0
         with:
           subject-path: '${{ github.workspace }}/bin/coldstep'
 
       - name: Attest — build provenance (action bundle tarball)
-        uses: actions/attest@v4
+        uses: actions/attest@v4.2.0
         with:
           subject-path: '${{ github.workspace }}/coldstep-action-bundle.tar.gz'
 
       - name: Attest — SBOM for Go binary subject
-        uses: actions/attest@v4
+        uses: actions/attest@v4.2.0
         with:
           subject-path: '${{ github.workspace }}/bin/coldstep'
           sbom-path: '${{ github.workspace }}/sbom-go.cdx.json'
 
       - name: Attest — SBOM for action bundle subject
-        uses: actions/attest@v4
+        uses: actions/attest@v4.2.0
         with:
           subject-path: '${{ github.workspace }}/coldstep-action-bundle.tar.gz'
           sbom-path: '${{ github.workspace }}/sbom-action.cdx.json'
